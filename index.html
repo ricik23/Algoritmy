@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Výuková stránka o algoritmech: vlastnosti algoritmu, způsoby zápisu, značky vývojových diagramů a test.">
+  <meta name="theme-color" content="#f2f0e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090a09" media="(prefers-color-scheme: dark)">
+  <title>Algoritmy — výuková stránka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Přejít na obsah</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-znak">AL</span> Algoritmy</a>
+    <nav aria-label="Hlavní navigace">
+      <a class="pilulka" href="#test">Test ↘</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <p class="stitek">Výuková stránka</p>
+      <h1>Algoritmy</h1>
+      <p class="lead">Přesný postup.<br>Konečný počet kroků.</p>
+      <a class="sipka" href="#co-je" aria-label="Přejít na první sekci">↓</a>
+      <p class="index">01 — 06</p>
+    </section>
+
+    <section id="co-je">
+      <p class="cislo"><span>01</span>Úvod</p>
+      <h2>Co je algoritmus.</h2>
+      <p>Tvorba počítačového programu probíhá ve dvou hlavních fázích:</p>
+      <ol>
+        <li>vymyšlení přesného postupu řešení (<strong>algoritmu</strong>),</li>
+        <li>přepsání tohoto postupu do kódu v konkrétním <strong>programovacím jazyce</strong>.</li>
+      </ol>
+      <p class="definice"><strong>Algoritmus</strong> je přesný postup, který je potřeba k vykonání určité činnosti. Počítač nemá vlastní inteligenci a dělá pouze to, co mu přesně přikážeme.</p>
+    </section>
+
+    <section id="vlastnosti">
+      <p class="cislo"><span>02</span>Vlastnosti</p>
+      <h2>Šest podmínek správného algoritmu.</h2>
+      <div class="mrizka">
+        <article class="karta">
+          <h3><span>1</span> Konečnost</h3>
+          <p>Po konečném počtu kroků musí algoritmus dojít od počátku do konce. Pokud podmínka ukončení chybí, program se zacyklí, „zatuhne“ nebo havaruje kvůli přetečení paměti.</p>
+        </article>
+        <article class="karta">
+          <h3><span>2</span> Věcná správnost</h3>
+          <p>Algoritmus musí používat správné vzorce a postupy. Při porušení program zdánlivě pracuje, ale dává chybné výsledky.</p>
+          <p>Zlomek zapisujeme <code>X := (A+B) / (C+D)</code>, odmocninu funkcí <code>SQRT(...)</code>. Argumenty funkcí jsou vždy v závorce.</p>
+        </article>
+        <article class="karta">
+          <h3><span>3</span> Jednoznačnost</h3>
+          <p>V každém kroku musí být jasné, co bude následovat. Je nutné pokrýt všechny větve rozhodování a ošetřit podmínky řešitelnosti, například dělení nulou nebo záporný výraz pod odmocninou v oboru reálných čísel.</p>
+        </article>
+        <article class="karta">
+          <h3><span>4</span> Obecnost</h3>
+          <p>Algoritmus má řešit co nejširší skupinu úloh. Má umět sečíst jakákoli dvě čísla <code>A + B</code>, ne jen konkrétní <code>1 + 1</code>.</p>
+        </article>
+        <article class="karta">
+          <h3><span>5</span> Opakovatelnost</h3>
+          <p>Při stejných vstupních datech musí algoritmus vždy dospět ke stejným výsledkům. Výsledek nesmí záviset na neinicializovaných (neznámých) proměnných.</p>
+        </article>
+        <article class="karta">
+          <h3><span>6</span> Srozumitelnost</h3>
+          <p>Zápis musí být čitelný pro programátory i pro samotného autora při pozdějších úpravách. Pomáhají standardní metody zápisu, komentáře a popis významu proměnných.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="zapis">
+      <p class="cislo"><span>03</span>Zápis</p>
+      <h2>Jak algoritmus zapsat.</h2>
+      <div class="tabulka-obal">
+        <table>
+          <caption>Porovnání forem zápisu algoritmu</caption>
+          <thead>
+            <tr>
+              <th scope="col">Forma zápisu</th>
+              <th scope="col">Použití a charakteristika</th>
+              <th scope="col">Výhody</th>
+              <th scope="col">Nevýhody</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Slovní vyjádření</th>
+              <td>Návody, recepty, prvotní komunikace analytika se zákazníkem (laikem).</td>
+              <td>Srozumitelné i pro laiky bez znalosti programování.</td>
+              <td>Nejméně přehledné, těžko se hlídá jednoznačnost a přesnost.</td>
+            </tr>
+            <tr>
+              <th scope="row">Matematický zápis</th>
+              <td>Úlohy popsatelné matematickými vzorci a vztahy.</td>
+              <td>Jednoznačný pro odborníky (techniky, výzkumníky).</td>
+              <td>Málo podrobný pro počítač, neobsahuje ošetření okrajových podmínek.</td>
+            </tr>
+            <tr>
+              <th scope="row">Rozhodovací tabulky</th>
+              <td>Více kombinací vstupů a jednoduché řešení (rozvrh hodin, daňové pásmo, pravdivostní tabulky AND/OR).</td>
+              <td>Velmi přehledné, jednoznačné a snadno pochopitelné.</td>
+              <td>Nehodí se pro složitější postupy vyžadující delší vysvětlení.</td>
+            </tr>
+            <tr>
+              <th scope="row">Vývojové diagramy</th>
+              <td>Grafický symbolický jazyk ze značek spojených orientovanými hranami (šipkami).</td>
+              <td>Názorné, přehledné, skvělé pro týmovou spolupráci a dokumentaci.</td>
+              <td>Počítač jim přímo nerozumí, nutno přepsat do kódu.</td>
+            </tr>
+            <tr>
+              <th scope="row">Počítačový program</th>
+              <td>Zápis v programovacím jazyce, který překladač převede do strojového kódu.</td>
+              <td>Jediná forma, které rozumí člověk i počítač.</td>
+              <td>Rozumí jí jen znalec daného jazyka, méně přehledné.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Logický součin a součet.</strong> Výraz <code>A AND B</code> má hodnotu 1 jen tehdy, jsou-li obě proměnné rovny 1. Výraz <code>A OR B</code> má hodnotu 1, když je alespoň jedna z nich rovna 1.</p>
+      <div class="tabulka-obal">
+        <table class="mala">
+          <caption>Pravdivostní tabulka</caption>
+          <thead>
+            <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A AND B</th><th scope="col">A OR B</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+            <tr><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="znacky">
+      <p class="cislo"><span>04</span>Značky</p>
+      <h2>Vývojové diagramy.</h2>
+      <p>Postup se kreslí standardně odshora dolů a zleva doprava.</p>
+      <ul class="znacky">
+        <li>
+          <svg viewBox="0 0 140 70" role="img" aria-labelledby="t1">
+            <title id="t1">Mezní značka – ovál</title>
+            <rect x="10" y="12" width="120" height="46" rx="23" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="70" y="40" text-anchor="middle" fill="var(--ink)">Začátek</text>
+          </svg>
+          <div>
+            <h3>Mezní značka (ovál)</h3>
+            <p>Označuje <em>Začátek</em> (vystupuje z ní jedna šipka dolů) nebo <em>Konec</em> (vstupuje do ní jedna šipka shora).</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 140 70" role="img" aria-labelledby="t2">
+            <title id="t2">Vstup nebo výstup – kosodélník</title>
+            <polygon points="30,12 130,12 110,58 10,58" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="70" y="40" text-anchor="middle" fill="var(--ink)">Čti: A, B</text>
+          </svg>
+          <div>
+            <h3>Vstup / výstup (kosodélník)</h3>
+            <p>Komunikace s uživatelem či soubory. Načtení dat zapisujeme <code>Čti: ...</code>, výpis výsledků <code>Zobraz: ...</code>. Má jeden vstup a jeden výstup.</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 140 70" role="img" aria-labelledby="t3">
+            <title id="t3">Zpracování – obdélník</title>
+            <rect x="10" y="12" width="120" height="46" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="70" y="40" text-anchor="middle" fill="var(--ink)">A := A + B</text>
+          </svg>
+          <div>
+            <h3>Zpracování (obdélník)</h3>
+            <p>Sekvenční blok pro výpočty a transformaci dat. Má jeden vstup a jeden výstup, nedochází v něm k větvení.</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 140 70" role="img" aria-labelledby="t4">
+            <title id="t4">Rozhodovací blok – kosočtverec</title>
+            <polygon points="70,4 132,35 70,66 8,35" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="70" y="40" text-anchor="middle" fill="var(--ink)">Podmínka</text>
+          </svg>
+          <div>
+            <h3>Rozhodovací blok (kosočtverec)</h3>
+            <p>Větvení algoritmu podle podmínky uvnitř. Má jeden horní vstup a dva výstupy: <code>+</code> (ano, podmínka splněna) a <code>-</code> (ne, podmínka nesplněna).</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 140 70" role="img" aria-labelledby="t5">
+            <title id="t5">Příprava – šestiúhelník</title>
+            <polygon points="30,8 110,8 132,35 110,62 30,62 8,35" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="70" y="40" text-anchor="middle" fill="var(--ink)">Cyklus I := 1, N</text>
+          </svg>
+          <div>
+            <h3>Příprava (šestiúhelník)</h3>
+            <p>Zahájení (případně i ukončení) cyklu o známém počtu opakování.</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 140 70" role="img" aria-labelledby="t6">
+            <title id="t6">Spojka – kolečko s číslem</title>
+            <circle cx="70" cy="35" r="26" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="70" y="40" text-anchor="middle" fill="var(--ink)">1</text>
+          </svg>
+          <div>
+            <h3>Spojka (kolečko s číslem)</h3>
+            <p>Spojuje přerušené části diagramu, například při přechodu na další sloupec či stránku. Obě související spojky mají stejné číslo.</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 140 70" role="img" aria-labelledby="t7">
+            <title id="t7">Podprogram – obdélník se svislými čarami</title>
+            <rect x="10" y="12" width="120" height="46" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+            <line x1="26" y1="12" x2="26" y2="58" stroke="var(--ink)" stroke-width="2.5"/>
+            <line x1="114" y1="12" x2="114" y2="58" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="70" y="40" text-anchor="middle" fill="var(--ink)">Načti matici A</text>
+          </svg>
+          <div>
+            <h3>Podprogram (obdélník s čarami)</h3>
+            <p>Samostatně zpracovaná, opakující se část programu. Zjednodušuje strukturu a ladění.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="test">
+      <p class="cislo"><span>05</span>Test</p>
+      <h2>Vyzkoušej se.</h2>
+      <p>Vyber u každé otázky jednu odpověď. Správnost a vysvětlení se zobrazí hned po výběru.</p>
+
+      <form class="test" action="#test">
+        <h3>Část A — výběr z možností</h3>
+
+        <fieldset class="otazka">
+          <legend>1. Jak se v programu projeví algoritmus, ve kterém byla porušena podmínka věcné správnosti?</legend>
+          <p class="moznost"><input type="radio" name="q1" id="q1a" value="a"><label for="q1a">a) Program se nikdy nespustí a překladač nahlásí syntaktickou chybu.</label></p>
+          <p class="moznost"><input type="radio" name="q1" id="q1b" value="b"><label for="q1b">b) Program se zacyklí a bude nutné ho násilně ukončit.</label></p>
+          <p class="moznost"><input class="spravne" type="radio" name="q1" id="q1c" value="c"><label for="q1c">c) Program zdánlivě pracuje bez problému, ale poskytuje chybné výsledky.</label></p>
+          <p class="moznost"><input type="radio" name="q1" id="q1d" value="d"><label for="q1d">d) Program skončí ihned po načtení prvního vstupního údaje.</label></p>
+          <p class="vysvetleni">Správně je c). Chyba se na první pohled nepozná, protože výpočet proběhne, ale se špatným vzorcem.</p>
+        </fieldset>
+
+        <fieldset class="otazka">
+          <legend>2. Který zápis správně převádí zlomek (A+B)/(C+D) do programátorského zápisu?</legend>
+          <p class="moznost"><input type="radio" name="q2" id="q2a" value="a"><label for="q2a">a) <code>X := A+B / C+D</code></label></p>
+          <p class="moznost"><input class="spravne" type="radio" name="q2" id="q2b" value="b"><label for="q2b">b) <code>X := (A+B) / (C+D)</code></label></p>
+          <p class="moznost"><input type="radio" name="q2" id="q2c" value="c"><label for="q2c">c) <code>X := A+B / (C+D)</code></label></p>
+          <p class="moznost"><input type="radio" name="q2" id="q2d" value="d"><label for="q2d">d) <code>X := (A+B) / C+D</code></label></p>
+          <p class="vysvetleni">Správně je b). Zlomková čára určuje prioritu, kterou musíme nahradit závorkami v čitateli i ve jmenovateli.</p>
+        </fieldset>
+
+        <fieldset class="otazka">
+          <legend>3. Jak se ve vývojovém diagramu značí blok pro načtení vstupních dat od uživatele?</legend>
+          <p class="moznost"><input type="radio" name="q3" id="q3a" value="a"><label for="q3a">a) Obdélníkem s textem <code>Načti:</code></label></p>
+          <p class="moznost"><input type="radio" name="q3" id="q3b" value="b"><label for="q3b">b) Kosočtvercem s textem <code>Vstup:</code></label></p>
+          <p class="moznost"><input class="spravne" type="radio" name="q3" id="q3c" value="c"><label for="q3c">c) Kosodélníkem s textem <code>Čti:</code></label></p>
+          <p class="moznost"><input type="radio" name="q3" id="q3d" value="d"><label for="q3d">d) Oválem s textem <code>Začátek:</code></label></p>
+          <p class="vysvetleni">Správně je c). Kosodélník s příkazem <code>Čti:</code> slouží pro vstup dat.</p>
+        </fieldset>
+
+        <fieldset class="otazka">
+          <legend>4. Která vlastnost algoritmu zajišťuje, že při stejných vstupních datech dostaneme vždy stejný výsledek?</legend>
+          <p class="moznost"><input type="radio" name="q4" id="q4a" value="a"><label for="q4a">a) Obecnost</label></p>
+          <p class="moznost"><input type="radio" name="q4" id="q4b" value="b"><label for="q4b">b) Srozumitelnost</label></p>
+          <p class="moznost"><input type="radio" name="q4" id="q4c" value="c"><label for="q4c">c) Jednoznačnost</label></p>
+          <p class="moznost"><input class="spravne" type="radio" name="q4" id="q4d" value="d"><label for="q4d">d) Opakovatelnost</label></p>
+          <p class="vysvetleni">Správně je d). Opakovatelnost zaručuje stejné chování a výsledky při stejných podmínkách a vstupech.</p>
+        </fieldset>
+
+        <fieldset class="otazka">
+          <legend>5. Jaký je hlavní účel překladače?</legend>
+          <p class="moznost"><input type="radio" name="q5" id="q5a" value="a"><label for="q5a">a) Převádí vývojový diagram na slovní popis pro zákazníka.</label></p>
+          <p class="moznost"><input class="spravne" type="radio" name="q5" id="q5b" value="b"><label for="q5b">b) Překládá program napsaný v programovacím jazyce do strojového kódu.</label></p>
+          <p class="moznost"><input type="radio" name="q5" id="q5c" value="c"><label for="q5c">c) Automaticky opravuje logické chyby a podmínky řešitelnosti v algoritmu.</label></p>
+          <p class="moznost"><input type="radio" name="q5" id="q5d" value="d"><label for="q5d">d) Převádí cizojazyčné komentáře v kódu do češtiny.</label></p>
+          <p class="vysvetleni">Správně je b). Počítač rozumí pouze strojovému kódu, do kterého program převede překladač.</p>
+        </fieldset>
+
+        <p class="vysledek" role="status">Správných odpovědí: </p>
+        <p><input class="tlacitko" type="reset" value="Začít znovu"></p>
+      </form>
+
+      <h3>Část B — otevřené otázky</h3>
+      <p>Odpověz sám a potom si rozbal vzorovou odpověď.</p>
+      <details>
+        <summary>6. Vyjmenujte všech 6 základních podmínek, které musí splňovat správný algoritmus.</summary>
+        <p>Začátek a konec (konečnost), věcná správnost, jednoznačnost, obecnost, opakovatelnost, srozumitelnost.</p>
+      </details>
+      <details>
+        <summary>7. Jaké dvě hlavní podmínky řešitelnosti musíme nejčastěji ošetřit větvením, aby program nehavaroval?</summary>
+        <p>Jmenovatel zlomku se nesmí rovnat nule (dělení nulou) a výraz pod odmocninou nesmí být záporný (v oboru reálných čísel).</p>
+      </details>
+      <details>
+        <summary>8. Vysvětlete rozdíl mezi logickým součinem (AND) a logickým součtem (OR) dvou proměnných A a B.</summary>
+        <p>Logický součin <code>A AND B</code> má hodnotu 1 pouze tehdy, jsou-li A i B rovny 1. Logický součet <code>A OR B</code> má hodnotu 1, když je alespoň jedna z proměnných (nebo obě) rovna 1.</p>
+      </details>
+      <details>
+        <summary>9. K čemu slouží ve vývojovém diagramu značka „Spojka“ a jakým pravidlem se řídí její označování?</summary>
+        <p>Spojuje dvě části diagramu, které nelze nakreslit souvisle (například na konci stránky nebo kvůli křížení čar). Spojka na konci přerušení a na začátku pokračování musí mít stejné číslo.</p>
+      </details>
+    </section>
+
+    <section id="zdroje">
+      <p class="cislo"><span>06</span>Zdroje</p>
+      <h2>Odkud to je.</h2>
+      <p>Obsah vychází z knihy <em>Algoritmizace</em> (J. Pšenčíková, 2007) a učebnice <em>Informatika pro střední školy</em>. Úplný seznam najdeš v souboru <a href="citace.md">citace.md ↗</a>.</p>
+    </section>
+  </main>
+
+  <footer class="patka">
+    <p class="patka-jmeno">Erik Reiterman <span>Algoritmy</span></p>
+    <p class="patka-odkazy">
+      <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fricik23.github.io%2Falgoritmy%2F">web je validní</a>
+      <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fricik23.github.io%2Falgoritmy%2Fstyle.css&amp;profile=css3svg&amp;usermedium=all&amp;warning=1&amp;lang=cs">CSS je validní</a>
+      <a href="citace.md">Citace ↗</a>
+    </p>
+  </footer>
+</body>
+</html>

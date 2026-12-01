@@ -1,0 +1,529 @@
+:root {
+  --paper: #f2f0e9;
+  --ink: #090a09;
+  --muted: #5d5d56;
+  --line: #cfcbbd;
+  --card: #faf9f4;
+  --soft: #e8e5d9;
+  --ok: #1b6b34;
+  --ok-bg: #dcefd9;
+  --bad: #a52a22;
+  --bad-bg: #f5dcd8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #090a09;
+    --ink: #f2f0e9;
+    --muted: #a8a69b;
+    --line: #2c2e2b;
+    --card: #131513;
+    --soft: #1c1e1b;
+    --ok: #86dc9d;
+    --ok-bg: #12261a;
+    --bad: #ff9d94;
+    --bad-bg: #2e1816;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  z-index: 20;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Horní lišta */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-znak {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.pilulka {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pilulka:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+/* Úvodní sekce */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stitek {
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 15vw, 10rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.lead {
+  margin: 1.5rem 0 2rem;
+  font-size: clamp(1.3rem, 3.5vw, 2rem);
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.sipka {
+  display: inline-grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.sipka:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.index {
+  position: absolute;
+  right: 0;
+  bottom: 1.5rem;
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* Sekce */
+section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero {
+  padding: 4rem 0;
+}
+
+.cislo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cislo span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+code {
+  background: var(--soft);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+}
+
+.definice {
+  margin: 1.5rem 0 0;
+  padding: 1.2rem 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 14px;
+  font-size: 1.15rem;
+}
+
+/* Karty */
+.mrizka {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+.karta {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+}
+
+.karta h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0;
+}
+
+.karta h3 span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.85rem;
+}
+
+/* Tabulky */
+.tabulka-obal {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-bottom: 2px solid var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+table.mala {
+  width: auto;
+  min-width: 20rem;
+}
+
+table.mala td,
+table.mala th {
+  text-align: center;
+}
+
+/* Značky */
+.znacky {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.znacky li {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem 1.4rem;
+}
+
+.znacky svg {
+  flex: 0 0 9rem;
+  width: 9rem;
+  height: auto;
+}
+
+.znacky h3 {
+  margin: 0;
+}
+
+.znacky p {
+  margin: 0.25rem 0 0;
+}
+
+svg text {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+}
+
+/* Test bez JavaScriptu */
+.test {
+  counter-reset: body;
+}
+
+fieldset.otazka {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 1rem 0;
+  padding: 0.8rem 1.2rem 1.2rem;
+}
+
+fieldset.otazka legend {
+  font-weight: 700;
+  padding: 0 0.5rem;
+}
+
+.moznost {
+  margin: 0.3rem 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: 10px;
+}
+
+.moznost input {
+  margin-right: 0.6rem;
+  transform: scale(1.2);
+  accent-color: var(--ink);
+}
+
+.moznost label {
+  cursor: pointer;
+}
+
+.moznost:hover {
+  background: var(--soft);
+}
+
+.vysvetleni {
+  display: none;
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 1rem;
+  border-left: 4px solid var(--ink);
+  background: var(--soft);
+  border-radius: 0 10px 10px 0;
+}
+
+.otazka:has(input:checked) .vysvetleni {
+  display: block;
+}
+
+.otazka input:checked + label {
+  font-weight: 700;
+}
+
+.otazka input.spravne:checked + label {
+  color: var(--ok);
+}
+
+.otazka input:checked:not(.spravne) + label {
+  color: var(--bad);
+}
+
+.otazka input.spravne:checked + label::after {
+  content: " ✔ správně";
+}
+
+.otazka input:checked:not(.spravne) + label::after {
+  content: " ✘ špatně";
+}
+
+.moznost:has(input.spravne:checked) {
+  background: var(--ok-bg);
+}
+
+.moznost:has(input:checked:not(.spravne)) {
+  background: var(--bad-bg);
+}
+
+.otazka input.spravne:checked {
+  counter-increment: body;
+}
+
+.vysledek {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.vysledek::after {
+  content: counter(body) " / 5";
+}
+
+.tlacitko {
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tlacitko:hover {
+  opacity: 0.8;
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+/* Patička */
+.patka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 3rem;
+  font-size: 0.9rem;
+}
+
+.patka p {
+  margin: 0;
+}
+
+.patka-jmeno {
+  font-weight: 700;
+}
+
+.patka-jmeno span {
+  margin-left: 0.5rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.patka-odkazy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+@media (max-width: 40rem) {
+  .znacky li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .index {
+    position: static;
+    margin-top: 2rem;
+  }
+
+  section {
+    padding: 3rem 0;
+  }
+}
